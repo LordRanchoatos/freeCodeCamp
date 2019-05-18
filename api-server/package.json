@@ -6,7 +6,7 @@
   "main": "development-entry.js",
   "scripts": {
     "babel-dev-server": "babel-node --inspect=0.0.0.0 ./server/server.js",
-    "build": "babel server --out-dir lib --ignore 'node_modules /**/*','/**/*.test.js' --copy-files",
+    "build": "node init && babel server --out-dir lib --ignore 'node_modules /**/*','/**/*.test.js' --copy-files",
     "commit": "git-cz",
     "commitmsg": "validate-commit-msg",
     "ensure-env": "node ./config/ensure-env.js",
@@ -15,8 +15,8 @@
     "postseed": "node post-seed.js",
     "seed": "node ../seed/index.js",
     "snyk-protect": "snyk protect",
-    "start": "DEBUG=fcc* babel-node server/server.js",
-    "start-production": "node pm2Start",
+    "start": "node init && DEBUG=fcc* babel-node server/server.js",
+    "start-production": "node init && node pm2Start",
     "test": "jest"
   },
   "license": "(BSD-3-Clause AND CC-BY-SA-4.0)",
